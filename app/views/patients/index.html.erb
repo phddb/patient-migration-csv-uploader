@@ -8,22 +8,18 @@
     <table>
       <thead>
         <tr>
-          <th>Name</th>
           <th>UID</th>
-          <th>HIN</th>
-          <th>HIP</th>
+          <th>Name</th>
           <th>Sex</th>
           <th>Preferred email</th>
-          <th>Preferred phone</th>
+          <th class="nowrap">Preferred phone</th>
         </tr>
       </thead>
       <tbody>
         <% @patients.each do |patient| %>
           <tr>
-            <td><%= link_to patient.full_name.presence || "(unnamed)", patient %></td>
             <td class="mono"><%= patient.uid %></td>
-            <td class="mono"><%= patient.health_identifier_number || "—" %></td>
-            <td class="mono"><%= patient.health_identifier_province || "—" %></td>
+            <td><%= link_to patient.full_name.presence || "(unnamed)", patient %></td>
             <td><%= patient.sex || "—" %></td>
             <td><%= patient.preferred_email&.email || "—" %></td>
             <td class="mono"><%= patient.preferred_phone&.phone_number || "—" %></td>
