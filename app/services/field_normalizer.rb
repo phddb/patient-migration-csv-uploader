@@ -18,6 +18,14 @@ class FieldNormalizer
     end
 
     def phone(value)
+      as_received = value.to_s.strip
+      return nil if as_received.blank?
+      return nil if normalized_phone(as_received).blank?
+
+      as_received
+    end
+
+    def normalized_phone(value)
       return nil if value.blank?
 
       normalized = PhonyRails.normalize_number(value.to_s.strip, default_country_code: "CA")

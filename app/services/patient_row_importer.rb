@@ -108,7 +108,8 @@ class PatientRowImporter
       return
     end
 
-    existing = patient.patient_phones.find_by(phone_number: phone)
+    canonical = FieldNormalizer.normalized_phone(phone)
+    existing = patient.patient_phones.detect { |p| FieldNormalizer.normalized_phone(p.phone_number) == canonical }
     return if existing
 
     patient.patient_phones.create!(

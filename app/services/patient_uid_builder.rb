@@ -24,7 +24,7 @@ class PatientUidBuilder
     email = FieldNormalizer.email(@row["email"])
     return Result.new(uid: "email-#{first}_#{last}_#{email}") if email.present? && first.present? && last.present?
 
-    phone = FieldNormalizer.phone(@row["phone"])
+    phone = FieldNormalizer.normalized_phone(@row["phone"])
     return Result.new(uid: "phone-#{first}_#{last}_#{phone}") if phone.present? && first.present? && last.present?
 
     dob = FieldNormalizer.date_of_birth(@row["date of birth"])
