@@ -17,7 +17,7 @@ Bundler.require(*Rails.groups)
 module CsvUploader
   class Application < Rails::Application
     # Initialize configuration defaults for originally generated Rails version.
-    config.load_defaults 7.2
+    config.load_defaults 8.1
 
     # Configuration for the application, engines, and railties goes here.
     #
