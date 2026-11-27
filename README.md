@@ -34,6 +34,6 @@ bin/rails test
 
 ## Notes
 
-- Patient **UID** prefers `hin-{HIN}_{HIP}`; otherwise email → phone → DOB (see ADR 0001).
+- Patient **UID** prefers `hin-{HIN}_{HIP}`; otherwise email → phone (see ADR 0001).
 - Invalid email/phone/DOB fields warn and are skipped; rows with no identity path are rejected.
 - Re-running the same CSV is idempotent for patients and contact details.

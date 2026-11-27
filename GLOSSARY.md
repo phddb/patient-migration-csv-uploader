@@ -9,7 +9,7 @@ A person whose demographics are stored in the system after a **Data Migration**,
 _Avoid_: Record, row, contact
 
 **UID**:
-The stable unique key for a **Patient**, derived from the best available identifying fields on a CSV row (HIN+HIP when valid, otherwise email, phone, or date of birth plus name).
+The stable unique key for a **Patient**, derived from the best available identifying fields on a CSV row (HIN+HIP when valid, otherwise email or phone plus name).
 _Avoid_: ID, primary key, external id
 
 **Health Identifier Number (HIN)**:
@@ -41,7 +41,7 @@ A **Patient** demographic stored as one of `M`, `F`, `NB`, `U`, or `null`, where
 _Avoid_: Gender, sex/gender
 
 **Rejection**:
-A CSV row that cannot form a **UID** (no valid HIN/HIP, email, phone, or date of birth) and is therefore not imported; recorded on the **Migration Result**.
+A CSV row that cannot form a **UID** (no valid HIN/HIP, email, or phone) and is therefore not imported; recorded on the **Migration Result**.
 _Avoid_: Failed row, skipped row, error row
 
 **Migration Issue**:

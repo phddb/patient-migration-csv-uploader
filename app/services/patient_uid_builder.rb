@@ -27,9 +27,6 @@ class PatientUidBuilder
     phone = FieldNormalizer.normalized_phone(@row["phone"])
     return Result.new(uid: "phone-#{first}_#{last}_#{phone}") if phone.present? && first.present? && last.present?
 
-    dob = FieldNormalizer.date_of_birth(@row["date of birth"])
-    return Result.new(uid: "dob-#{first}_#{last}_#{dob.iso8601}") if dob.present? && first.present? && last.present?
-
-    Result.new(rejection_reason: "No valid HIN/HIP, email, phone, or date of birth to build a UID")
+    Result.new(rejection_reason: "No valid HIN/HIP, email, or phone to build a UID")
   end
 end
