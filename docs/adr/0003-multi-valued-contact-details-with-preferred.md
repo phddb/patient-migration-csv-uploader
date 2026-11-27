@@ -1,0 +1,3 @@
+# Multi-valued contact details with preferred
+
+A **Patient** may have many emails, phone numbers, and addresses. New distinct values from later rows are appended; duplicates (after normalization) are no-ops. Each type has at most one preferred record: the first successfully stored value of that type is preferred, and re-imports never change which one is preferred. An address is stored when any address field is present (partial addresses are allowed); all-blank address columns are skipped. This covers real-world multiplicity (e.g. shared custody) at the cost of schema and merge complexity beyond the sample CSV.
