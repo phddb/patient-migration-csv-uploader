@@ -24,8 +24,8 @@ class PatientCsvImporterTest < ActiveSupport::TestCase
     jane = Patient.find_by!(uid: "email-jane_doe_jane.doe@example.com")
     assert_equal 1, jane.patient_emails.count
     assert_equal 2, jane.patient_phones.count
-    assert jane.patient_phones.find_by!(phone_number: "+14035551111").preferred?
-    assert_not jane.patient_phones.find_by!(phone_number: "+14035552222").preferred?
+    assert jane.patient_phones.find_by!(phone_number: "403-555-1111").preferred?
+    assert_not jane.patient_phones.find_by!(phone_number: "403-555-2222").preferred?
     assert_equal 2, jane.patient_addresses.count
 
     bad_email_patient = Patient.find_by!(uid: "hin-13_AB")

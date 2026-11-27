@@ -24,8 +24,10 @@ class FieldNormalizerTest < ActiveSupport::TestCase
     assert_equal :invalid, FieldNormalizer.sex("x")
   end
 
-  test "normalizes canadian phones" do
-    assert_equal "+14035554568", FieldNormalizer.phone("403-555-4568")
+  test "validates canadian phones and keeps received form" do
+    assert_equal "403-555-4568", FieldNormalizer.phone("403-555-4568")
+    assert_equal "+14035554568", FieldNormalizer.normalized_phone("403-555-4568")
     assert_nil FieldNormalizer.phone("123")
+    assert_nil FieldNormalizer.normalized_phone("123")
   end
 end
