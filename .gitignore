@@ -1,1 +1,23 @@
 .DS_Store
+.env
+.env.*
+!.env.example
+
+# Ignore master key for decrypting credentials and more.
+/config/master.key
+
+# Rails
+/log/*
+/tmp/*
+!/log/.keep
+!/tmp/.keep
+/storage/*
+!/storage/.keep
+/tmp/storage/*
+!/tmp/storage/.keep
+/vendor/bundle
+/.bundle
+/public/assets
+
+# Node (if any)
+/node_modules
