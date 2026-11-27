@@ -65,6 +65,16 @@ main {
 h1 { font-size: 2rem; margin: 0 0 0.35rem; }
 .lede { color: var(--muted); margin: 0 0 1.5rem; }
 
+.page-heading { margin-bottom: 1.5rem; }
+.page-heading-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+}
+.page-heading .lede { margin-bottom: 0; }
+.patient-count { margin: 0; text-align: right; white-space: nowrap; }
+
 .panel {
   background: var(--panel);
   border: 1px solid var(--line);
