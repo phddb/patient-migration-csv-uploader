@@ -1,0 +1,37 @@
+<% content_for :title, "Patients" %>
+
+<h1>Patients</h1>
+<p class="lede">Imported patient demographics (read-only).</p>
+
+<div class="panel">
+  <% if @patients.any? %>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>UID</th>
+          <th>HIN</th>
+          <th>HIP</th>
+          <th>Sex</th>
+          <th>Preferred email</th>
+          <th>Preferred phone</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @patients.each do |patient| %>
+          <tr>
+            <td><%= link_to patient.full_name.presence || "(unnamed)", patient %></td>
+            <td class="mono"><%= patient.uid %></td>
+            <td class="mono"><%= patient.health_identifier_number || "—" %></td>
+            <td class="mono"><%= patient.health_identifier_province || "—" %></td>
+            <td><%= patient.sex || "—" %></td>
+            <td><%= patient.preferred_email&.email || "—" %></td>
+            <td class="mono"><%= patient.preferred_phone&.phone_number || "—" %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% else %>
+    <p class="muted">No patients yet. <%= link_to "Upload a CSV", new_migration_result_path %>.</p>
+  <% end %>
+</div>
