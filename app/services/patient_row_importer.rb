@@ -125,7 +125,7 @@ class PatientRowImporter
     province = FieldNormalizer.hip(@row["address province"])
     postal_code = FieldNormalizer.postal_code(@row["address postal code"])
 
-    if [@row["address 1"], @row["address 2"], @row["address city"], @row["address province"], @row["address postal code"]]
+    if [ @row["address 1"], @row["address 2"], @row["address city"], @row["address province"], @row["address postal code"] ]
          .all?(&:blank?)
       return
     end

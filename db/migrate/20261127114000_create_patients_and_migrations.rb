@@ -21,7 +21,7 @@ class CreatePatientsAndMigrations < ActiveRecord::Migration[7.2]
 
       t.timestamps
     end
-    add_index :patient_emails, [:patient_id, :email], unique: true
+    add_index :patient_emails, [ :patient_id, :email ], unique: true
 
     create_table :patient_phones do |t|
       t.references :patient, null: false, foreign_key: true
@@ -30,7 +30,7 @@ class CreatePatientsAndMigrations < ActiveRecord::Migration[7.2]
 
       t.timestamps
     end
-    add_index :patient_phones, [:patient_id, :phone_number], unique: true
+    add_index :patient_phones, [ :patient_id, :phone_number ], unique: true
 
     create_table :patient_addresses do |t|
       t.references :patient, null: false, foreign_key: true
@@ -44,7 +44,7 @@ class CreatePatientsAndMigrations < ActiveRecord::Migration[7.2]
       t.timestamps
     end
     add_index :patient_addresses,
-              [:patient_id, :address_1, :address_2, :city, :province, :postal_code],
+              [ :patient_id, :address_1, :address_2, :city, :province, :postal_code ],
               unique: true,
               name: "index_patient_addresses_on_patient_and_fields"
 
@@ -68,6 +68,6 @@ class CreatePatientsAndMigrations < ActiveRecord::Migration[7.2]
 
       t.timestamps
     end
-    add_index :migration_issues, [:migration_result_id, :severity]
+    add_index :migration_issues, [ :migration_result_id, :severity ]
   end
 end

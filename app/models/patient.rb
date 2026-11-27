@@ -21,6 +21,6 @@ class Patient < ApplicationRecord
   end
 
   def full_name
-    [first_name, middle_name, last_name].compact_blank.join(" ")
+    [ first_name, middle_name, last_name ].compact_blank.join(" ")
   end
 end

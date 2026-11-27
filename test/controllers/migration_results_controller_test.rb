@@ -27,7 +27,7 @@ class MigrationResultsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "rejects upload without csv extension" do
-    file = Tempfile.new(["patients", ".txt"])
+    file = Tempfile.new([ "patients", ".txt" ])
     file.write("a,b\n1,2\n")
     file.rewind
 
