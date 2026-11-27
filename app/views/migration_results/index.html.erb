@@ -1,0 +1,35 @@
+<% content_for :title, "Migration Results" %>
+
+<h1>Migration Results</h1>
+<p class="lede">Past data migrations and their outcomes.</p>
+
+<div class="panel">
+  <% if @migration_results.any? %>
+    <table>
+      <thead>
+        <tr>
+          <th>File</th>
+          <th>Status</th>
+          <th>Accepted</th>
+          <th>Rejected</th>
+          <th>Warnings</th>
+          <th>Started</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @migration_results.each do |result| %>
+          <tr>
+            <td><%= link_to result.csv_filename, result %></td>
+            <td><span class="badge badge-<%= result.status %>"><%= result.status %></span></td>
+            <td><%= result.accepted_count %></td>
+            <td><%= result.rejected_count %></td>
+            <td><%= result.warning_count %></td>
+            <td class="muted"><%= l(result.created_at, format: :short) %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% else %>
+    <p class="muted">No migrations yet. <%= link_to "Upload a CSV", new_migration_result_path %>.</p>
+  <% end %>
+</div>

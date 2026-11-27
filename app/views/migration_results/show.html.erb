@@ -1,0 +1,68 @@
+<% content_for :title, @migration_result.csv_filename %>
+
+<div
+  data-controller="<%= "auto-refresh" if @migration_result.in_progress? %>"
+  data-auto-refresh-active-value="<%= @migration_result.in_progress? %>"
+>
+  <h1><%= @migration_result.csv_filename %></h1>
+  <p class="lede">
+    Status:
+    <span class="badge badge-<%= @migration_result.status %>"><%= @migration_result.status %></span>
+    <% if @migration_result.in_progress? %>
+      <span class="muted">— refreshing automatically…</span>
+    <% end %>
+  </p>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="label">Accepted</div>
+      <div class="value"><%= @migration_result.accepted_count %></div>
+    </div>
+    <div class="stat">
+      <div class="label">Rejected</div>
+      <div class="value"><%= @migration_result.rejected_count %></div>
+    </div>
+    <div class="stat">
+      <div class="label">Warnings</div>
+      <div class="value"><%= @migration_result.warning_count %></div>
+    </div>
+  </div>
+
+  <% if @migration_result.error_message.present? %>
+    <div class="panel flash-alert">
+      <strong>Job error:</strong> <%= @migration_result.error_message %>
+    </div>
+  <% end %>
+
+  <div class="panel">
+    <h2>Issues</h2>
+    <% if @issues.any? %>
+      <table>
+        <thead>
+          <tr>
+            <th>Row</th>
+            <th>Severity</th>
+            <th>Message</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @issues.each do |issue| %>
+            <tr>
+              <td class="mono"><%= issue.row_number %></td>
+              <td><span class="badge badge-<%= issue.severity %>"><%= issue.severity %></span></td>
+              <td><%= issue.message %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    <% else %>
+      <p class="muted">
+        <% if @migration_result.in_progress? %>
+          No issues recorded yet.
+        <% else %>
+          No rejections or warnings for this migration.
+        <% end %>
+      </p>
+    <% end %>
+  </div>
+</div>
