@@ -1,6 +1,6 @@
 <% content_for :title, @patient.full_name.presence || @patient.uid %>
 
-<h1><%= @patient.full_name.presence || "(unnamed)" %></h1>
+<h2><%= @patient.full_name.presence || "(unnamed)" %></h2>
 <p class="lede mono"><%= @patient.uid %></p>
 
 <div class="panel">

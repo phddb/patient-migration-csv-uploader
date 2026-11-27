@@ -4,7 +4,7 @@
   data-controller="<%= "auto-refresh" if @migration_result.in_progress? %>"
   data-auto-refresh-active-value="<%= @migration_result.in_progress? %>"
 >
-  <h1><%= @migration_result.csv_filename %></h1>
+  <h2><%= @migration_result.csv_filename %></h2>
   <p class="lede">
     Status:
     <span class="badge badge-<%= @migration_result.status %>"><%= @migration_result.status %></span>
