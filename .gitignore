@@ -9,12 +9,7 @@
 # Rails
 /log/*
 /tmp/*
-!/log/.keep
-!/tmp/.keep
 /storage/*
-!/storage/.keep
-/tmp/storage/*
-!/tmp/storage/.keep
 /vendor/bundle
 /.bundle
 /public/assets
