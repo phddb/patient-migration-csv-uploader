@@ -40,7 +40,7 @@ class PatientUidBuilderTest < ActiveSupport::TestCase
     assert_equal "phone-john_doe_+14035554568", result.uid
   end
 
-  test "falls back to dob when phone missing" do
+  test "does not fall back to dob when phone missing" do
     result = PatientUidBuilder.build(row(
       "health identifier" => "unknown",
       "health identifier province" => "Alberta",
@@ -49,7 +49,8 @@ class PatientUidBuilderTest < ActiveSupport::TestCase
       "date of birth" => "1980-05-12"
     ))
 
-    assert_equal "dob-john_doe_1980-05-12", result.uid
+    assert_not result.ok?
+    assert_match(/No valid/, result.rejection_reason)
   end
 
   test "rejects when no identity path works" do
