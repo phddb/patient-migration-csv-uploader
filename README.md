@@ -2,14 +2,12 @@
 
 Rails app that uploads a clinic patient-demographics CSV, migrates rows into Postgres asynchronously, and shows **Migration Results** plus **Patients**.
 
-Design decisions live in `GLOSSARY.md` and `docs/adr/`.
+## How did I make this?
 
-## Notes
-
-Generated agentically using [/grill-with-docs](https://www.aihero.dev/skills-grill-with-docs)
+This app was generated agentically using [/grill-with-docs](https://www.aihero.dev/skills-grill-with-docs). /grill-with-docs is a workflow that dialogs with the user to establish project terminology and make design decisions. Settled terminology is recorded in [Glossary.md](GLOSSARY.md) and settled design decisions are recorded in Architecture Decision Records ([docs/adr](docs/adr/)). 
 
 <details>
-<summary>Prompt</summary>
+<summary>Prompt used for /grill-with-docs</summary>
 
 `/grill-with-docs` Consider the software developer assignment in docs/ and the csv file next to it. Implement this assignment.
 
@@ -59,9 +57,20 @@ For phone numbers use the phony_rails gem. E.g.
 
 **9. Include tests**
 
-
 </details>
 
+
+## Key design decisions
+
+**1. To uniquely identify patients, use a database column called UID.** The UID is constructed from the patient's health insurance number (HIN) and province, but falls back to their email or phone number if the HIN is unknown or invalid. This allows for idempotent import of HIN-less patients, at the cost of creating duplicate patient records in rare cases.
+
+**2. Patients may have multiple addresses, emails and phone numbers.** This allows for graceful resolution of data conflicts in migrations from different clinics, at the cost of a modest increase in database complexity.
+
+**3. Each migration produces a migration record.** This record stores any warnings or errors raised. It is designed for human review.
+
+**4. Migrations run asynchronously on background threads.** Compared with running synchronously on web threads, this keeps the UI more responsive, avoids timeouts on large files, and allows for greater migration concurrency. 
+
+For other design decisions, see [docs/adr](docs/adr/).
 
 ## Setup
 
