@@ -3,4 +3,7 @@ Rails.application.routes.draw do
 
   resources :migration_results, only: %i[index new create show]
   resources :patients, only: %i[index show]
+
+  # Background job monitoring UI
+  mount MissionControl::Jobs::Engine, at: "/jobs"
 end
