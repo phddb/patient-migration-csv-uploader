@@ -17,7 +17,7 @@ class MigrationResultsController < ApplicationController
 
     unless csv_upload?(uploaded)
       flash.now[:alert] = "Please upload a .csv file."
-      @migration_result = MigrationResult.new
+      @migration_result = MigrationResult.new 
       render :new, status: :unprocessable_entity
       return
     end
@@ -43,9 +43,7 @@ class MigrationResultsController < ApplicationController
     return false if uploaded.blank?
 
     filename = uploaded.original_filename.to_s.downcase
-    content_type = uploaded.content_type.to_s.downcase
 
-    filename.end_with?(".csv") &&
-      (content_type.blank? || content_type.in?(%w[text/csv application/csv text/plain application/vnd.ms-excel]))
+    filename.end_with?(".csv")
   end
 end
