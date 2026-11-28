@@ -79,7 +79,7 @@ For other design decisions, see [docs/adr](docs/adr/).
 Running the same migration twice doesn't change the database. 
 
 <details>
-<summary>video</summary>
+<summary>demo</summary>
   
 https://github.com/user-attachments/assets/adada669-969d-4e65-93a2-b05b05869271
 
@@ -87,10 +87,10 @@ https://github.com/user-attachments/assets/adada669-969d-4e65-93a2-b05b05869271
 
 #### 2. Support for multiple addresses, emails and phone numbers
 
-For each patient, one address, email and phone number is always marked as "preferred", so Ava knows which to use for communications. 
+For each patient, multiple address, email and phone numbers are permitted. One of each is always marked as "preferred", so Ava knows which to use for communications. 
 
 <details>
-<summary>video</summary>
+<summary>demo</summary>
   
 https://github.com/user-attachments/assets/35821840-05d8-4f7c-8101-183c86028eb5
 
@@ -101,7 +101,7 @@ https://github.com/user-attachments/assets/35821840-05d8-4f7c-8101-183c86028eb5
 Migrations run on background threads so that UI can stay responsive.
 
 <details>
-<summary>video</summary>
+<summary>demo</summary>
   
 https://github.com/user-attachments/assets/017a37c5-ae12-45af-8b09-92cc4fdca738
 
