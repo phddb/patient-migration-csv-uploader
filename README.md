@@ -4,7 +4,7 @@ Rails app that uploads a clinic patient-demographics CSV, migrates rows into Pos
 
 ## How did I make this?
 
-This app was generated agentically using [/grill-with-docs](https://www.aihero.dev/skills-grill-with-docs). /grill-with-docs is a workflow that dialogs with the user to establish project terminology and make design decisions. Settled terminology is recorded in [Glossary.md](GLOSSARY.md) and settled design decisions are recorded in Architecture Decision Records ([docs/adr](docs/adr/)). 
+This app was generated agentically using [/grill-with-docs](https://www.aihero.dev/skills-grill-with-docs). /grill-with-docs is a workflow that dialogs with the user to establish project terminology and make design decisions. Settled terminology is documented in [Glossary.md](GLOSSARY.md). Settled design decisions are documented in Architecture Decision Records ([docs/adr](docs/adr/)). 
 
 <details>
 <summary>Prompt used for /grill-with-docs</summary>
@@ -62,13 +62,13 @@ For phone numbers use the phony_rails gem. E.g.
 
 ## Key design decisions
 
-**1. To uniquely identify patients, use a database column called UID.** The UID is constructed from the patient's health insurance number (HIN) and province, but falls back to their email or phone number if the HIN is unknown or invalid. This allows for idempotent import of HIN-less patients, at the cost of creating duplicate patient records in rare cases.
+**1. To uniquely identify patients, use a database column called UID.** The UID is constructed from the patient's health insurance number (HIN) and province, but falls back to their email or phone number if the HIN is unknown or invalid. This allows for idempotent import of HIN-less patients, at the cost of occasionally creating duplicate patient records.
 
-**2. Patients may have multiple addresses, emails and phone numbers.** This allows for graceful resolution of data conflicts in migrations from different clinics, at the cost of a modest increase in database complexity.
+**2. Patients may have multiple addresses, emails and phone numbers.** This allows for graceful resolution of conflicts in migration data from different clinics, at the cost of a modest increase in code complexity.
 
 **3. Each migration produces a migration record.** This record stores any warnings or errors raised. It is designed for human review.
 
-**4. Migrations run asynchronously on background threads.** Compared with running synchronously on web threads, this keeps the UI more responsive, avoids timeouts on large files, and allows for greater migration concurrency. 
+**4. Migrations run asynchronously on background threads.** Compared with running synchronously on web threads, this keeps the UI more responsive, avoids timeouts on large files, and allows for greater concurrency. 
 
 For other design decisions, see [docs/adr](docs/adr/).
 
@@ -99,9 +99,3 @@ Open http://localhost:3000, upload
 ```bash
 bin/rails test
 ```
-
-## Notes
-
-- Patient **UID** prefers `hin-{HIN}_{HIP}`; otherwise email → phone (see ADR 0001).
-- Invalid email/phone/DOB fields warn and are skipped; rows with no identity path are rejected.
-- Re-running the same CSV is idempotent for patients and contact details.
