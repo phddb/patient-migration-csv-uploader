@@ -15,10 +15,13 @@ class PatientsControllerTest < ActionDispatch::IntegrationTest
     get patients_path
     assert_response :success
     assert_match(/Test Patient/, response.body)
+    assert_match(/test@example.com/, response.body)
 
     get patient_path(patient)
     assert_response :success
     assert_match(/hin-1_AB/, response.body)
     assert_match(/test@example.com/, response.body)
+    assert_select "td", text: "1"
+    assert_select "td", text: "AB"
   end
 end

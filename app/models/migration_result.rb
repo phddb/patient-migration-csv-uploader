@@ -11,7 +11,5 @@ class MigrationResult < ApplicationRecord
 
   def pending? = status == "pending"
   def running? = status == "running"
-  def completed? = status == "completed"
-  def failed? = status == "failed"
   def in_progress? = pending? || running?
 end
