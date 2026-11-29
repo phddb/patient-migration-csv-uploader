@@ -4,7 +4,7 @@ Rails app that uploads a clinic patient-demographics CSV, migrates rows into Pos
 
 ## How did I make this?
 
-This app was generated agentically using [/grill-with-docs](https://www.aihero.dev/skills-grill-with-docs). /grill-with-docs is a workflow that dialogs with the user to establish project terminology and make design decisions. Settled terminology is documented in [Glossary.md](GLOSSARY.md). Settled design decisions are documented in Architecture Decision Records ([docs/adr](docs/adr/)). 
+This app was generated agentically using [/grill-with-docs](https://www.aihero.dev/skills-grill-with-docs). /grill-with-docs is a workflow that dialogs with the user to establish project terminology and collaboratively make design decisions. Settled terminology is documented in [Glossary.md](GLOSSARY.md). Settled design decisions are documented in Architecture Decision Records ([docs/adr](docs/adr/)). 
 
 <details>
 <summary>Prompt used for /grill-with-docs</summary>
