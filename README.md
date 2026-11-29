@@ -78,7 +78,7 @@ For other design decisions, see [docs/adr](docs/adr/).
 
 Running the same migration twice doesn't change the database. 
 
-<details>
+<details open>
 <summary>demo</summary>
   
 https://github.com/user-attachments/assets/adada669-969d-4e65-93a2-b05b05869271
