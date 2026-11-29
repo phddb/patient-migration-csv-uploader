@@ -98,7 +98,7 @@ https://github.com/user-attachments/assets/35821840-05d8-4f7c-8101-183c86028eb5
 
 #### 3. Asynchronous migrations
 
-Migrations run on background threads so that UI can stay responsive.
+Migrations run on background threads to keep the UI responsive.
 
 <details>
 <summary>demo</summary>
