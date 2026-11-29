@@ -23,7 +23,7 @@ class MigrationResultsControllerTest < ActionDispatch::IntegrationTest
     assert_equal "completed", result.status
     get migration_result_path(result)
     assert_response :success
-    assert_match(/Issues/, response.body)
+    assert_match(/Status:.*completed/m, response.body)
   end
 
   test "rejects upload without csv extension" do

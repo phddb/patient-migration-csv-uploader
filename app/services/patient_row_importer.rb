@@ -76,7 +76,7 @@ class PatientRowImporter
     if patient.persisted? && current.present? && current != new_value
       @warnings << "Overwrote #{attribute} from #{current.inspect} to #{new_value.inspect}"
     end
-    patient.public_send("#{attribute}=", new_value)
+    patient[attribute] = new_value
   end
 
   def apply_email!(patient)
