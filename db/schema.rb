@@ -10,9 +10,9 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_11_27_114000) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_29_230759) do
   # These are extensions that must be enabled in order to support this database
-  enable_extension "plpgsql"
+  enable_extension "pg_catalog.plpgsql"
 
   create_table "active_storage_attachments", force: :cascade do |t|
     t.string "name", null: false
@@ -77,6 +77,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_11_27_114000) do
     t.datetime "updated_at", null: false
     t.index ["patient_id", "address_1", "address_2", "city", "province", "postal_code"], name: "index_patient_addresses_on_patient_and_fields", unique: true
     t.index ["patient_id"], name: "index_patient_addresses_on_patient_id"
+    t.index ["patient_id"], name: "index_patient_addresses_on_patient_id_preferred", unique: true, where: "(preferred = true)"
   end
 
   create_table "patient_emails", force: :cascade do |t|
@@ -87,6 +88,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_11_27_114000) do
     t.datetime "updated_at", null: false
     t.index ["patient_id", "email"], name: "index_patient_emails_on_patient_id_and_email", unique: true
     t.index ["patient_id"], name: "index_patient_emails_on_patient_id"
+    t.index ["patient_id"], name: "index_patient_emails_on_patient_id_preferred", unique: true, where: "(preferred = true)"
   end
 
   create_table "patient_phones", force: :cascade do |t|
@@ -97,6 +99,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_11_27_114000) do
     t.datetime "updated_at", null: false
     t.index ["patient_id", "phone_number"], name: "index_patient_phones_on_patient_id_and_phone_number", unique: true
     t.index ["patient_id"], name: "index_patient_phones_on_patient_id"
+    t.index ["patient_id"], name: "index_patient_phones_on_patient_id_preferred", unique: true, where: "(preferred = true)"
   end
 
   create_table "patients", force: :cascade do |t|
