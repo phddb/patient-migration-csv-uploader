@@ -134,3 +134,9 @@ Open http://localhost:3000, upload
 ```bash
 bin/rails test
 ```
+
+## TODO
+
+- validate health insurance numbers using provincial health authority APIs (e.g., Alberta's [Person Directory](https://www.albertanetcare.ca/learningcentre/Person-Directory.htm))
+- add role-based authorization for app/data security
+- add rate limiting and size checks on file uploads, to mitigate against denial of service attacks
