@@ -5,7 +5,6 @@ class MigrationResultsController < ApplicationController
 
   def show
     @migration_result = MigrationResult.find(params[:id])
-    @issues = @migration_result.migration_issues.order(:row_number, :severity)
   end
 
   def new

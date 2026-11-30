@@ -1,0 +1,14 @@
+# solid_cable is DB-backed so broadcasts from `bin/jobs` reach the web process.
+# (The async adapter only works inside a single process.)
+development:
+  adapter: solid_cable
+  polling_interval: 0.1.seconds
+  message_retention: 1.day
+
+test:
+  adapter: test
+
+production:
+  adapter: solid_cable
+  polling_interval: 0.1.seconds
+  message_retention: 1.day

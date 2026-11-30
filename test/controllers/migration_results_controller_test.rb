@@ -24,6 +24,7 @@ class MigrationResultsControllerTest < ActionDispatch::IntegrationTest
     get migration_result_path(result)
     assert_response :success
     assert_match(/Status:.*completed/m, response.body)
+    assert_select "turbo-cable-stream-source"
   end
 
   test "rejects upload without csv extension" do

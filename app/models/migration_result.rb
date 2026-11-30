@@ -12,4 +12,13 @@ class MigrationResult < ApplicationRecord
   def pending? = status == "pending"
   def running? = status == "running"
   def in_progress? = pending? || running?
+
+  def broadcast_progress!
+    broadcast_replace_to(
+      self,
+      target: ActionView::RecordIdentifier.dom_id(self, :progress),
+      partial: "migration_results/progress",
+      locals: { migration_result: self }
+    )
+  end
 end

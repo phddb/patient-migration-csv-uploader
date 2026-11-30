@@ -55,3 +55,5 @@ group :development do
 end
 
 gem "mission_control-jobs", "~> 1.3"
+
+gem "solid_cable", "~> 3.0"

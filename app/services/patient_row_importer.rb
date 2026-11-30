@@ -11,6 +11,7 @@ class PatientRowImporter
     unless uid_result.ok?
       record_issue("rejection", uid_result.rejection_reason)
       @migration_result.increment!(:rejected_count)
+      @migration_result.broadcast_progress!
       return
     end
 
@@ -26,9 +27,11 @@ class PatientRowImporter
     @warnings.each { |message| record_issue("warning", message) }
     @migration_result.increment!(:warning_count, @warnings.size) if @warnings.any?
     @migration_result.increment!(:accepted_count)
+    @migration_result.broadcast_progress!
   rescue StandardError => e
     record_issue("rejection", "Unexpected error: #{e.message}")
     @migration_result.increment!(:rejected_count)
+    @migration_result.broadcast_progress!
   end
 
   private

@@ -7,6 +7,7 @@ class PatientCsvImporter
 
   def call
     @migration_result.update!(status: "running", error_message: nil)
+    @migration_result.broadcast_progress!
 
     unless @migration_result.csv_file.attached?
       fail_migration!("CSV file is missing")
@@ -24,6 +25,7 @@ class PatientCsvImporter
     end
 
     @migration_result.update!(status: "completed")
+    @migration_result.broadcast_progress!
   rescue StandardError => e
     fail_migration!(e.message)
     raise
@@ -33,5 +35,6 @@ class PatientCsvImporter
 
   def fail_migration!(message)
     @migration_result.update!(status: "failed", error_message: message)
+    @migration_result.broadcast_progress!
   end
 end
